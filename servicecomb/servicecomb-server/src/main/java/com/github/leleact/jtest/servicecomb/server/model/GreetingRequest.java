@@ -1,7 +1,7 @@
 package com.github.leleact.jtest.servicecomb.server.model;
 
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * greeting request

@@ -2,14 +2,13 @@ package com.github.leleact.jtest.servicecomb.server;
 
 import com.github.leleact.jtest.servicecomb.server.model.GreetingRequest;
 import com.github.leleact.jtest.servicecomb.server.model.GreetingResponse;
+import jakarta.validation.Valid;
 import org.apache.servicecomb.provider.rest.common.RestSchema;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import javax.validation.Valid;
 
 /**
  * greeting controller

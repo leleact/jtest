@@ -15,6 +15,6 @@ dependencies {
     "testImplementation"("org.springframework.boot:spring-boot-starter-test")
     "implementation"("org.springframework.boot:spring-boot-starter-actuator")
     "implementation"("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
-    "implementation"(libs.spring.cloud.starter.netflix.ribbon)
+    "implementation"("org.springframework.cloud:spring-cloud-starter-loadbalancer")
 }
 

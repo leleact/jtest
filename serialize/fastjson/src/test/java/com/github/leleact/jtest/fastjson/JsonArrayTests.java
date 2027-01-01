@@ -1,7 +1,8 @@
 package com.github.leleact.jtest.fastjson;
 
-import com.alibaba.fastjson.JSONObject;
-import org.junit.Test;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -66,9 +67,10 @@ public class JsonArrayTests {
     @Test
     public void parseOneJsonArrayTest() {
         {
+            // fastjson2: types array length must equal JSON array length (strict)
             String s = "[{\"a\":\"a1\",\"b\":\"b1\"}]";
 
-            List<Object> list = JSONObject.parseArray(s, new Type[]{B.class, C.class});
+            List<Object> list = JSON.parseArray(s, new Type[]{B.class});
 
             for (Object b : list) {
                 if (b instanceof B) {
@@ -84,7 +86,7 @@ public class JsonArrayTests {
         {
             String s = "[{},{\"a\":\"a1\",\"c\":\"c1\"}]";
 
-            List<Object> list = JSONObject.parseArray(s, new Type[]{B.class, C.class});
+            List<Object> list = JSON.parseArray(s, new Type[]{B.class, C.class});
 
             for (Object b : list) {
                 if (b instanceof B) {
@@ -105,7 +107,7 @@ public class JsonArrayTests {
 
         String s = "[{\"a\":\"a1\",\"b\":\"b1\"},{\"a\":\"a2\",\"c\":\"c1\"},{\"a\":\"a3\",\"b\":\"b2\"}]";
 
-        List<Object> list = JSONObject.parseArray(s, new Type[]{B.class, C.class, B.class});
+        List<Object> list = JSON.parseArray(s, new Type[]{B.class, C.class, B.class});
 
         for (Object b : list) {
             if (b instanceof B) {

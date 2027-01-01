@@ -13,6 +13,6 @@ dependencies {
     "testImplementation"("org.springframework.boot:spring-boot-starter-test")
     "compileOnly"(libs.lombok)
     "testImplementation"(libs.lombok)
-    "implementation"("org.springframework.boot:spring-boot-starter-aop")
+    "implementation"("org.springframework.boot:spring-boot-starter-aspectj")
 }
 

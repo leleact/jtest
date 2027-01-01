@@ -1,8 +1,8 @@
 package com.github.leleact.jtest.fastjson;
 
-import com.alibaba.fastjson.JSONObject;
-import org.junit.Assert;
-import org.junit.Test;
+import com.alibaba.fastjson2.JSONObject;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +42,7 @@ public class MapToBeanTests {
 
         JSONObject object = new JSONObject(map);
         TestBean bean = object.toJavaObject(TestBean.class);
-        Assert.assertEquals(32, bean.getId().length());
-        Assert.assertEquals(32L, (long)bean.getCount());
+        Assertions.assertEquals(32, bean.getId().length());
+        Assertions.assertEquals(32L, (long)bean.getCount());
     }
 }

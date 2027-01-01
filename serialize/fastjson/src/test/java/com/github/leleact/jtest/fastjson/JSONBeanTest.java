@@ -1,7 +1,7 @@
 package com.github.leleact.jtest.fastjson;
 
-import com.alibaba.fastjson.JSONObject;
-import org.junit.Test;
+import com.alibaba.fastjson2.JSONObject;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

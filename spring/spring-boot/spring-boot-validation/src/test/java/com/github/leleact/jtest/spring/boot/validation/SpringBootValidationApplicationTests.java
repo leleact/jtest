@@ -1,6 +1,6 @@
 package com.github.leleact.jtest.spring.boot.validation;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.github.leleact.jtest.spring.boot.validation.constraintgroups.Replace;
 import jakarta.annotation.Resource;
 import jakarta.validation.ConstraintViolation;
@@ -12,7 +12,7 @@ import jakarta.validation.groups.Default;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
@@ -40,7 +40,7 @@ class SpringBootValidationApplicationTests {
     private MockMvc mockMvc;
 
     @Resource
-    private ObjectMapper objectMapper;
+    private JsonMapper objectMapper;
 
     @Test
     public void loginTest() throws Exception {

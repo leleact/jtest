@@ -17,7 +17,7 @@ create table if not exists T2
 create table if not exists t_func_json (
     `tid` bigint not null,
     `data` json not null,
-    `create_time` datetime not null,
-    `last_update_time` datetime not null,
+    `create_time` timestamp not null,
+    `last_update_time` timestamp not null,
     primary key (tid)
 );

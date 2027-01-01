@@ -10,7 +10,7 @@ description = "swagger"
 dependencies {
     "implementation"("org.springframework.boot:spring-boot-starter-web")
     "implementation"("org.springframework.boot:spring-boot-starter-validation")
-    "implementation"("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.1.0")
+    "implementation"(libs.springdoc.webmvc.ui)
     "testImplementation"("org.junit.jupiter:junit-jupiter-engine")
     "implementation"(libs.legacy.servlet.api)
     "testImplementation"("org.awaitility:awaitility")
