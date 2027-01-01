@@ -34,6 +34,7 @@ POM_JSON = ROOT / "scripts" / ".cache" / "poms.json"
 # platforms in the convention plugin.
 
 CATALOG_MAP = {
+    "org.springdoc:springdoc-openapi-starter-webmvc-ui": "libs.springdoc.webmvc.ui",
     # Persistence
     "org.mybatis:mybatis": "libs.mybatis",
     "org.mybatis:mybatis-spring": "libs.mybatis.spring",
@@ -60,8 +61,6 @@ CATALOG_MAP = {
     "javax.servlet:servlet-api": "libs.legacy.servlet.api",
 
     # Spring extras
-    "org.springframework.cloud:spring-cloud-starter-netflix-ribbon":
-        "libs.spring.cloud.starter.netflix.ribbon",
 
     # Logging
     "com.lmax:disruptor": "libs.disruptor",
@@ -71,7 +70,7 @@ CATALOG_MAP = {
     "org.mapstruct:mapstruct": "libs.mapstruct",
     "com.google.guava:guava": "libs.guava",
     "com.thoughtworks.xstream:xstream": "libs.xstream",
-    "com.alibaba:fastjson": "libs.fastjson",
+    "com.alibaba:fastjson": "libs.fastjson2",
     "org.javassist:javassist": "libs.javassist",
     "org.bouncycastle:bcprov-jdk18on": "libs.bouncycastle",
     "io.reactivex.rxjava3:rxjava": "libs.rxjava",
@@ -218,6 +217,14 @@ def gradle_dep_notation(dep, props, internal_artifact_to_path):
             return ("project", path, None)
         # Unknown internal artifact: fall through to a literal coord.
 
+    if group == "org.springframework.boot":
+        artifact = {
+            "spring-boot-starter-aop": "spring-boot-starter-aspectj",
+            "spring-boot-starter-amqp": "spring-boot-starter-rabbitmq",
+        }.get(artifact, artifact)
+    elif group == "org.springframework.cloud" and artifact == "spring-cloud-starter-netflix-ribbon":
+        return ("managed", "org.springframework.cloud:spring-cloud-starter-loadbalancer", None)
+
     key = f"{group}:{artifact}"
     alias = CATALOG_MAP.get(key)
     if alias:
@@ -273,6 +280,12 @@ SPECIAL_CONVENTION_ANCESTORS = {
 # things like annotation processor paths that Maven configures through
 # the compiler plugin and that we can't infer from <dependencies> alone.
 EXTRA_DEPENDENCY_LINES = {
+    "spring-boot-web": [
+        '    "testImplementation"("org.springframework.boot:spring-boot-starter-webmvc-test")',
+    ],
+    "spring-boot-validation": [
+        '    "testImplementation"("org.springframework.boot:spring-boot-starter-webmvc-test")',
+    ],
     "mapstruct": [
         '    "annotationProcessor"("org.mapstruct:mapstruct-processor:${libs.versions.mapstruct.get()}")',
         '    "testAnnotationProcessor"("org.mapstruct:mapstruct-processor:${libs.versions.mapstruct.get()}")',

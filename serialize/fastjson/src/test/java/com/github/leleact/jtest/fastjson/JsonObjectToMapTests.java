@@ -1,9 +1,10 @@
 package com.github.leleact.jtest.fastjson;
 
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
-import org.junit.Assert;
-import org.junit.Test;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONArray;
+import com.alibaba.fastjson2.JSONObject;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,9 +19,9 @@ public class JsonObjectToMapTests {
         list.add("11");
         list.add("22");
 
-        Object obj = JSONObject.toJSON(list);  // JSONArray
+        Object obj = JSON.toJSON(list);  // JSONArray
 
-        Assert.assertTrue( (obj instanceof JSONArray) );
+        Assertions.assertTrue( (obj instanceof JSONArray) );
 
     }
 

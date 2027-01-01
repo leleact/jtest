@@ -7,9 +7,10 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.mockito.Mockito.when;
 
@@ -19,7 +20,7 @@ import static org.mockito.Mockito.when;
  * @author leleact
  * @since 1.0
  */
-@SpringBootTest
+@ExtendWith(MockitoExtension.class)
 class HelloServiceMockTests {
 
     @Mock

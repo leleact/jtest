@@ -17,6 +17,8 @@ servicecomb:
       multicast:
         address: 0.0.0.0:6666
         group: 225.6.7.8
+  request:
+    server.Greeting.greet.timeout: 10000
   rest:
     address: 0.0.0.0:8100
   datacenter:

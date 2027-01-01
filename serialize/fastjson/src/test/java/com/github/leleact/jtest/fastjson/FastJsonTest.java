@@ -1,11 +1,12 @@
 package com.github.leleact.jtest.fastjson;
 
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
+import com.alibaba.fastjson2.JSON;
+import com.alibaba.fastjson2.JSONObject;
+import com.alibaba.fastjson2.JSONReader;
 import lombok.extern.slf4j.Slf4j;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -15,9 +16,9 @@ public class FastJsonTest {
 
     @Test
     public void NullObjectTest() {
-        String str = JSONObject.toJSONString(null);
+        String str = JSON.toJSONString(null);
         log.info("null object to JSONString is [{}]", str);
-        Assert.assertEquals("null", str);
+        Assertions.assertEquals("null", str);
     }
 
     @Test
@@ -98,12 +99,12 @@ public class FastJsonTest {
 
     @Test
     public void parseIntoInnerClass() {
-        String str = "{filed1:\"aa\", filed2:\"bb\"}";
+        String str = "{\"filed1\":\"aa\", \"filed2\":\"bb\"}";
 
         HasStaticInnerClass.InnerClass innerClass = JSONObject.parseObject(str, HasStaticInnerClass.InnerClass.class);
 
-        log.debug("filed1:[" + innerClass.getFiled1() + "]");
-        log.debug("filed2:[" + innerClass.getFiled2() + "]");
+        Assertions.assertEquals("aa", innerClass.getFiled1());
+        Assertions.assertEquals("bb", innerClass.getFiled2());
     }
 
     @Test
@@ -134,8 +135,9 @@ public class FastJsonTest {
 
     @Test
     public void personTest() {
+        // fastjson2 strict mode requires quoted field names; enable lenient parsing
         String str = "{name:\"咳咳\"}";
-        Person person = JSONObject.parseObject(str, Person.class);
+        Person person = JSON.parseObject(str, Person.class, JSONReader.Feature.AllowUnQuotedFieldNames);
         log.debug("" + person.getAge());
     }
 
@@ -193,6 +195,6 @@ public class FastJsonTest {
         String str = "{}";
         PrimitiveTypePojo pojo = JSON.parseObject(str, PrimitiveTypePojo.class);
         log.info("pojo = [{}]", pojo);
-        Assert.assertEquals(0, pojo.getI());
+        Assertions.assertEquals(0, pojo.getI());
     }
 }

@@ -21,6 +21,6 @@ dependencies {
     }
     "testImplementation"("org.springframework.boot:spring-boot-starter-test")
     "implementation"("org.springframework.boot:spring-boot-starter-log4j2")
-    "implementation"("org.springframework.boot:spring-boot-starter-amqp")
+    "implementation"("org.springframework.boot:spring-boot-starter-rabbitmq")
 }
 

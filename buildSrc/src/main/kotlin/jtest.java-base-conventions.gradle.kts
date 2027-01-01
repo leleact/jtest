@@ -28,9 +28,9 @@ dependencies {
     "testCompileOnly"(libs.lombok)
     "testAnnotationProcessor"(libs.lombok)
 
-    // Default JUnit 5 platform. The BOM keeps jupiter and platform jars
-    // aligned to a single Jupiter / Platform version regardless of any
-    // other BOMs (Spring Boot, java-chassis, etc.) layered on top.
+    // Default JUnit 6 platform. The BOM keeps jupiter and platform jars
+    // aligned to a single unified version (JUnit 6 uses one version number
+    // across all components, unlike JUnit 5's split Platform/Jupiter scheme).
     "testImplementation"(platform(libs.bom.junit))
     "testImplementation"("org.junit.jupiter:junit-jupiter")
     "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")

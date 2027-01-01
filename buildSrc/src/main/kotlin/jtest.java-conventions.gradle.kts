@@ -1,10 +1,8 @@
 import org.gradle.accessors.dm.LibrariesForLibs
 
 // The default Java convention plugin. Layers the shared Spring stack
-// BOMs on top of `jtest.java-base-conventions`. Modules that conflict
-// with Spring Boot's pinned versions (for example ServiceComb 2.8.x,
-// which still expects Spring 5) should apply
-// `jtest.java-base-conventions` instead and import their own BOM.
+// BOMs on top of `jtest.java-base-conventions`. ServiceComb modules
+// use `jtest.servicecomb-conventions` to keep their own Spring versions.
 plugins {
     id("jtest.java-base-conventions")
     id("io.spring.dependency-management")
